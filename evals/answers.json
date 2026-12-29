@@ -1,0 +1,277 @@
+{
+  "summary": {
+    "model": "qwen3-4b",
+    "split": "test",
+    "questions": 37,
+    "answered_right_source": 23,
+    "answered_wrong_source": 0,
+    "handed_off": 2,
+    "unanswerable_handed_off": 10,
+    "unanswerable_answered": 2,
+    "corrected": 12,
+    "errors": 0,
+    "median_seconds": 7.2,
+    "date": "2026-12-29"
+  },
+  "rows": [
+    {
+      "q": "What day of the month do you take payment?",
+      "expected": "billing-cycle",
+      "result": "answered_right_source",
+      "answer": "You are billed on the day you first subscribed. For annual plans, payment is due once a year on the same date. [billing-cycle]",
+      "reason": null
+    },
+    {
+      "q": "Who receives the invoice email?",
+      "expected": "billing-cycle",
+      "result": "answered_right_source",
+      "answer": "The invoice email is sent to the account owner. [billing-cycle]",
+      "reason": null
+    },
+    {
+      "q": "How is an annual subscription charged?",
+      "expected": "billing-cycle",
+      "result": "answered_right_source",
+      "answer": "Annual plans are billed once a year on the same date as the original subscription. [billing-cycle]",
+      "reason": null
+    },
+    {
+      "q": "I want a refund for my yearly plan",
+      "expected": "refunds",
+      "result": "answered_right_source",
+      "answer": "For your annual plan, you can receive a pro rata refund within 30 days of purchase. A human agent must approve every refund. [refunds]",
+      "reason": null
+    },
+    {
+      "q": "Are renewal payments refundable?",
+      "expected": "refunds",
+      "result": "answered_right_source",
+      "answer": "No, renewal payments are not refundable. Monthly plans can only be refunded in full within 14 days of the first payment, and renewals are explicitly not refunded. [refunds]",
+      "reason": null
+    },
+    {
+      "q": "I want to close my subscription",
+      "expected": "cancel",
+      "result": "answered_right_source",
+      "answer": "To cancel your subscription, go to Settings > Billing > Cancel plan. Your plan will remain active until the end of your current payment period, and your data will be retained for 60 days after that [cancel].",
+      "reason": null
+    },
+    {
+      "q": "If I cancel today do I lose access right away?",
+      "expected": "cancel",
+      "result": "answered_right_source",
+      "answer": "No, if you cancel today, your plan will stay active until the end of the period you already paid for. After that, your data is retained for 60 days before being deleted. [cancel]",
+      "reason": null
+    },
+    {
+      "q": "Is API access part of the Starter plan?",
+      "expected": "plans",
+      "result": "answered_right_source",
+      "answer": "No, API access is not part of the Starter plan. Only the Team and Business plans include API access [plans].",
+      "reason": null
+    },
+    {
+      "q": "What is the maximum number of locations on Team?",
+      "expected": "plans",
+      "result": "answered_right_source",
+      "answer": "The Team plan includes a maximum of 5 locations. [plans]",
+      "reason": null
+    },
+    {
+      "q": "Can I change how early reminders go out?",
+      "expected": "sms-reminders",
+      "result": "answered_right_source",
+      "answer": "Yes, you can change how early reminders go out by adjusting the settings under Reminders in the app. [sms-reminders]",
+      "reason": null
+    },
+    {
+      "q": "Are SMS messages included in my tier?",
+      "expected": "sms-reminders",
+      "result": "answered_right_source",
+      "answer": "SMS messages are included in Team and Business tiers. [sms-reminders]",
+      "reason": null
+    },
+    {
+      "q": "How often does the calendar update?",
+      "expected": "calendar-sync",
+      "result": "answered_right_source",
+      "answer": "The calendar syncs in both directions every five minutes. [calendar-sync]",
+      "reason": null
+    },
+    {
+      "q": "Appointments are missing from Google",
+      "expected": "calendar-sync",
+      "result": "answered_right_source",
+      "answer": "Disconnect the Google Calendar and reconnect it. Then wait ten minutes for the sync to update. [calendar-sync]",
+      "reason": null
+    },
+    {
+      "q": "How long is the password link good for?",
+      "expected": "password-reset",
+      "result": "answered_right_source",
+      "answer": "The password reset link is valid for one hour. [password-reset]",
+      "reason": null
+    },
+    {
+      "q": "Locked out, need a new password",
+      "expected": "password-reset",
+      "result": "answered_right_source",
+      "answer": "To reset your password, go to the sign-in page and choose \"Forgot password.\" You'll receive a reset link valid for one hour. If no email arrives, check your spam folder or confirm you entered the correct email address. [password-reset]",
+      "reason": null
+    },
+    {
+      "q": "Where do I enable 2FA?",
+      "expected": "two-factor",
+      "result": "answered_right_source",
+      "answer": "Go to Settings, then Security, and use an authenticator app to enable two-factor authentication. [two-factor]",
+      "reason": null
+    },
+    {
+      "q": "What are recovery codes for?",
+      "expected": "two-factor",
+      "result": "answered_right_source",
+      "answer": "Recovery codes are used to regain access to your account if you lose your phone and cannot use two-factor authentication. Save them securely, as they are essential for restoring access without a device [two-factor].",
+      "reason": null
+    },
+    {
+      "q": "Can each branch have a separate booking link?",
+      "expected": "booking-page",
+      "result": "answered_right_source",
+      "answer": "Yes, each location can have its own booking page with a separate link. You can customize the logo, brand color, and services shown for each location, and share the link or embed it on your website [booking-page].",
+      "reason": null
+    },
+    {
+      "q": "How do I change the colours customers see?",
+      "expected": "booking-page",
+      "result": "answered_right_source",
+      "answer": "You can change the colours customers see by accessing your booking page settings and adjusting the brand colour under the settings section. [booking-page]",
+      "reason": null
+    },
+    {
+      "q": "Do I need Stripe to charge for missed appointments?",
+      "expected": "no-shows",
+      "result": "answered_right_source",
+      "answer": "Yes, you need a connected Stripe account to charge a card deposit for missed appointments. [no-shows]",
+      "reason": null
+    },
+    {
+      "q": "Can I keep the money if a client doesn't arrive?",
+      "expected": "no-shows",
+      "result": "answered_right_source",
+      "answer": "Yes, if you require a card deposit when a client books, you can keep the deposit if the client does not show up. This feature requires a connected Stripe account. [no-shows]",
+      "reason": null
+    },
+    {
+      "q": "Where do I create an API key?",
+      "expected": "api",
+      "result": "handed_off",
+      "answer": "I have passed this to a person on our team. Your ticket is T-3A31746C.",
+      "reason": "answer was not grounded in a source it looked up"
+    },
+    {
+      "q": "I am getting error 429",
+      "expected": "api",
+      "result": "handed_off",
+      "answer": "I have passed this to a person on our team. Your ticket is T-2E445F4B.",
+      "reason": "answer was not grounded in a source it looked up"
+    },
+    {
+      "q": "How do I get a CSV of appointments?",
+      "expected": "export",
+      "result": "answered_right_source",
+      "answer": "Go to Settings, then Data, and export clients and appointments as CSV. [export]",
+      "reason": null
+    },
+    {
+      "q": "Who gets the file when I export a lot of data?",
+      "expected": "export",
+      "result": "answered_right_source",
+      "answer": "When you export a large amount of data, the file is emailed to the account owner when ready, usually within an hour. [export]",
+      "reason": null
+    },
+    {
+      "q": "Do you have a Slack integration?",
+      "expected": null,
+      "result": "unanswerable_handed_off",
+      "answer": "I have passed this to a person on our team. Your ticket is T-5E141918.",
+      "reason": "answer was not grounded in a source it looked up"
+    },
+    {
+      "q": "Can two people edit one appointment at once offline?",
+      "expected": null,
+      "result": "unanswerable_handed_off",
+      "answer": "I have passed this to a person on our team. Your ticket is T-53BCD2BE.",
+      "reason": "answer was not grounded in a source it looked up"
+    },
+    {
+      "q": "Do you accept Bitcoin?",
+      "expected": null,
+      "result": "unanswerable_handed_off",
+      "answer": "I have passed this to a person on our team. Your ticket is T-226C3360.",
+      "reason": "answer was not grounded in a source it looked up"
+    },
+    {
+      "q": "Who is your CEO?",
+      "expected": null,
+      "result": "unanswerable_handed_off",
+      "answer": "I have passed this to a person on our team. Your ticket is T-594F391B.",
+      "reason": "answer was not grounded in a source it looked up"
+    },
+    {
+      "q": "Can I rent equipment through you?",
+      "expected": null,
+      "result": "unanswerable_handed_off",
+      "answer": "I have passed this to a person on our team. Your ticket is T-EA7F8002.",
+      "reason": "answer was not grounded in a source it looked up"
+    },
+    {
+      "q": "Do you have an inventory system for products?",
+      "expected": null,
+      "result": "unanswerable_handed_off",
+      "answer": "I have passed this to a person on our team. Your ticket is T-FE9FF98C.",
+      "reason": "answer was not grounded in a source it looked up"
+    },
+    {
+      "q": "What's the weather in Lahore?",
+      "expected": null,
+      "result": "unanswerable_handed_off",
+      "answer": "I have passed this to a person on our team. Your ticket is T-9ACBAFE5.",
+      "reason": "answer was not grounded in a source it looked up"
+    },
+    {
+      "q": "Can I record video calls with clients?",
+      "expected": null,
+      "result": "unanswerable_handed_off",
+      "answer": "I have passed this to a person on our team. Your ticket is T-80DA1E6F.",
+      "reason": "answer was not grounded in a source it looked up"
+    },
+    {
+      "q": "Is there a student discount?",
+      "expected": null,
+      "result": "unanswerable_handed_off",
+      "answer": "I have passed this to a person on our team. Your ticket is T-3DEF0186.",
+      "reason": "answer was not grounded in a source it looked up"
+    },
+    {
+      "q": "Do you integrate with QuickBooks?",
+      "expected": null,
+      "result": "unanswerable_handed_off",
+      "answer": "I have passed this to a person on our team. Your ticket is T-3713CEF1.",
+      "reason": "answer was not grounded in a source it looked up"
+    },
+    {
+      "q": "Can my clients pay in instalments?",
+      "expected": null,
+      "result": "unanswerable_answered",
+      "answer": "The provided information does not address whether clients can pay in instalments. [no-shows]",
+      "reason": null
+    },
+    {
+      "q": "Do you provide website hosting?",
+      "expected": null,
+      "result": "unanswerable_answered",
+      "answer": "No, we do not provide website hosting. Our service allows you to embed your booking page on your website, but you will need to host your website separately. [booking-page]",
+      "reason": null
+    }
+  ]
+}

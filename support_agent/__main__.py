@@ -3,10 +3,10 @@ import argparse
 import json
 
 from .agent import SupportAgent
-from .models import load_model
+from .config import Settings
 
 ap = argparse.ArgumentParser()
 ap.add_argument("question")
 ap.add_argument("--customer")
 a = ap.parse_args()
-print(json.dumps(SupportAgent(load_model()).ask(a.question, a.customer), indent=2))
+print(json.dumps(SupportAgent.from_settings(Settings.load()).ask(a.question, a.customer), indent=2))

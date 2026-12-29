@@ -2,11 +2,15 @@
 
   python -m evals.run dev    # compare methods and thresholds
   python -m evals.run test   # score the chosen settings (written to evals/results.json)
+  python -m evals.run my-questions.jsonl   # your own questions on your own KB_DIR: suggests MIN_SCORE
+
+Each line of a question file is {"q": "...", "article": "id"}, or "article": null if no article answers it.
 """
 import json
 import sys
 from pathlib import Path
 
+from support_agent.config import Settings
 from support_agent.retrieval import Retriever
 
 HERE = Path(__file__).parent
@@ -41,7 +45,20 @@ def best_threshold(hits):
     return max(candidates, key=lambda t: score(hits, t)["balanced"])
 
 
+def own(path):
+    rows = [json.loads(l) for l in Path(path).read_text(encoding="utf-8").splitlines() if l.strip()]
+    r = Retriever(kb_dir=Settings.load().kb_dir)
+    unknown = {row["article"] for row in rows if row["article"]} - set(r.article.values())
+    if unknown or not {bool(row["article"]) for row in rows} == {True, False}:
+        sys.exit(f"Needs questions of both kinds, with ids from KB_DIR. Unknown ids: {sorted(unknown)}")
+    hits = [(row["article"], r.search(row["q"], 3)) for row in rows]
+    t = best_threshold(hits)
+    print(f"MIN_SCORE={t}", score(hits, t))
+
+
 def main(split):
+    if split not in ("dev", "test"):
+        return own(split)
     if split == "dev":
         rows = load("dev")
         for method in ("bm25", "vector", "hybrid"):

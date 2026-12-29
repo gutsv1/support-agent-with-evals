@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Support</title>
+<style>
+  :root { --ink:#17211e; --soft:#5d6b66; --line:#dde4e1; --brand:#0f5c4d; --bg:#f4f7f6; }
+  * { box-sizing:border-box }
+  body { margin:0; font:15px/1.5 system-ui,sans-serif; color:var(--ink); background:var(--bg) }
+  main { max-width:720px; height:100dvh; margin:auto; display:flex; flex-direction:column; background:#fff }
+  header { padding:14px 18px; background:var(--brand); color:#fff; display:flex; gap:12px; align-items:center }
+  h1 { font-size:17px; margin:0; flex:1 }
+  select { font:inherit; font-size:13px; padding:4px 6px; border-radius:6px; border:0; max-width:55% }
+  #note { padding:8px 18px; font-size:13px; color:var(--soft); background:var(--bg); border-bottom:1px solid var(--line) }
+  #log { flex:1; overflow-y:auto; padding:18px; display:flex; flex-direction:column; gap:12px }
+  .m { max-width:85%; padding:10px 14px; border-radius:14px; white-space:pre-wrap; overflow-wrap:anywhere }
+  .me { align-self:flex-end; background:var(--brand); color:#fff }
+  .bot { align-self:flex-start; background:var(--bg) }
+  .ticket { border-left:3px solid #c77d0a }
+  details { font-size:13px; margin-top:8px; color:var(--soft) }
+  summary { cursor:pointer }
+  form { display:flex; gap:8px }
+  .bot form { margin-top:10px }
+  #send { padding:14px 18px; border-top:1px solid var(--line) }
+  input { flex:1; min-width:0; font:inherit; padding:9px 12px; border:1px solid #a9b6b1; border-radius:8px }
+  button { font:inherit; font-weight:600; padding:9px 16px; border:0; border-radius:8px; background:var(--brand); color:#fff; cursor:pointer }
+  button:disabled { opacity:.5 }
+  #ideas { display:flex; flex-wrap:wrap; gap:8px }
+  #ideas button { background:#fff; color:var(--brand); border:1px solid var(--brand); font-weight:400; font-size:13px; padding:6px 12px }
+</style>
+<main>
+  <header><h1 id="title">Support</h1><select id="who" aria-label="Demo account" hidden></select></header>
+  <div id="note" hidden></div>
+  <div id="log" aria-live="polite"></div>
+  <form id="send"><input id="q" maxlength="2000" autocomplete="off" aria-label="Your message" placeholder="Ask a question" required><button>Send</button></form>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const token = new URLSearchParams(location.hash.slice(1)).get("token") || "";
+let conversation = "";
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+const add = (cls, text) => { const m = el("div", "m " + cls, text); $("log").append(m); m.scrollIntoView({block:"end"}); return m; };
+const post = async (path, body) => {
+  const r = await fetch(path, {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
+  const data = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(typeof data.detail === "string" ? data.detail : "Something went wrong. Please try again.");
+  return data;
+};
+async function send(message) {
+  $("ideas")?.remove();
+  add("me", message);
+  const wait = add("bot", "…");
+  $("send").querySelector("button").disabled = true;
+  try {
+    const r = await post("/chat", {message, conversation, customer_token:token, demo_customer:$("who").value});
+    conversation = r.conversation;
+    wait.textContent = r.answer;
+    if (r.handed_off) wait.classList.add("ticket");
+    for (const s of r.sources) {
+      const d = el("details"); d.append(el("summary", "", "Source: " + s.id), el("div", "", s.text.replace(/^# /, "")));
+      wait.append(d);
+    }
+    if (r.needs_email) wait.append(contact(r.ticket));
+  } catch (e) { wait.textContent = e.message; }
+  $("send").querySelector("button").disabled = false;
+  wait.scrollIntoView({block:"end"}); $("q").focus();
+}
+function contact(ticket) {
+  const f = el("form"), i = el("input"), b = el("button", "", "Send");
+  i.type = "email"; i.required = true; i.placeholder = "Your email, so we can reply"; i.setAttribute("aria-label", "Your email");
+  f.append(i, b);
+  f.onsubmit = async e => {
+    e.preventDefault(); b.disabled = true;
+    try { await post("/contact", {conversation, ticket, email:i.value}); f.replaceWith(el("div", "", "Thanks. We will reply to " + i.value + ".")); }
+    catch (err) { b.disabled = false; i.setCustomValidity(err.message); i.reportValidity(); i.oninput = () => i.setCustomValidity(""); }
+  };
+  return f;
+}
+$("send").onsubmit = e => { e.preventDefault(); const q = $("q").value.trim(); if (q) { $("q").value = ""; send(q); } };
+fetch("/config").then(r => r.json()).then(c => {
+  document.title = $("title").textContent = c.title;
+  if (!c.real_model) { $("note").hidden = false; $("note").textContent = "No AI model is set, so fixed rules pick the replies. See Settings in the README."; }
+  const people = Object.entries(c.demo_customers);
+  if (people.length && !token) {
+    $("who").hidden = false;
+    $("who").append(new Option("Signed out", ""), ...people.map(([id, name]) => new Option("Demo: " + name, id)));
+  }
+  if (c.ideas.length) {
+    const ideas = el("div"); ideas.id = "ideas";
+    for (const q of c.ideas) {
+      const b = el("button", "", q); b.onclick = () => send(q); ideas.append(b);
+    }
+    $("log").append(ideas);
+  }
+});
+$("who").onchange = () => { conversation = ""; $("log").replaceChildren(); };
+</script>
+</html>

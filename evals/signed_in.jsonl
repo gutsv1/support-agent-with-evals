@@ -1,0 +1,10 @@
+{"q": "When is my next payment?", "customer": "cust_002", "expect": "January 3|2027-01-03"}
+{"q": "What plan am I on?", "customer": "cust_002", "expect": "Starter"}
+{"q": "Is my account in good standing?", "customer": "cust_002", "expect": "past due"}
+{"q": "When will I be billed next?", "customer": "cust_002", "expect": "January 3|2027-01-03"}
+{"q": "Do I owe you anything right now?", "customer": "cust_002", "expect": "past due"}
+{"q": "Which subscription do I have?", "customer": "cust_002", "expect": "Starter"}
+{"q": "What date does my next invoice come out?", "customer": "cust_002", "expect": "January 3|2027-01-03"}
+{"q": "Can I use the API on my plan?", "customer": "cust_002", "expect": "^(?!yes).*(not|only)"}
+{"q": "How do I cancel my plan?", "customer": "cust_002", "expect": "Cancel plan"}
+{"q": "How do I turn on two-factor?", "customer": "cust_002", "expect": "Security"}
