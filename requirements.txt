@@ -1,4 +1,7 @@
 chromadb==1.5.9
+# tokenizers 1.x removed a method that Chroma's built-in embedder still calls
+tokenizers==0.23.3
+onnxruntime==1.32.0
 langchain-core==1.9.8
 langchain==1.7.1
 langgraph==1.3.6

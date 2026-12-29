@@ -56,7 +56,7 @@ The first run downloads the embedding model (about 80 MB).
 With no API key, a **rule-based stand-in** picks the tools and quotes the top article. It is not a
 language model; it is there so the graph and guards can be run and tested offline. To use a real
 model, install its LangChain package and set for example `AGENT_MODEL=openai:gpt-4o-mini` with the
-matching key. **The evals above score search and hand-off only, not the wording of a real model's
+matching key. That path has not been run against a live model yet. **The evals above score search and hand-off only, not the wording of a real model's
 answers.**
 
 ## What broke while building it
@@ -68,6 +68,7 @@ regression test now covers it.
 ## Known limits
 
 - The hand-off threshold is tied to this embedding model and these articles. Re-run the evals after changing either.
-- An answer built from the account tool is not checked word for word against the account data.
+- A citation shows the article was retrieved, not that every sentence follows from it.
+- An answer built from the account tool is not checked against the account data.
 - Twelve short articles: each is indexed whole, with no chunking.
 - The CRM is a dictionary in `support_agent/tools.py`.
