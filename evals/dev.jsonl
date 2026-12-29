@@ -1,0 +1,37 @@
+{"q": "When does my card get charged?", "article": "billing-cycle"}
+{"q": "Where can I find old invoices?", "article": "billing-cycle"}
+{"q": "Do you bill yearly or every month?", "article": "billing-cycle"}
+{"q": "Can I get my money back?", "article": "refunds"}
+{"q": "I was charged yesterday and changed my mind, is it refundable?", "article": "refunds"}
+{"q": "How do I stop my subscription?", "article": "cancel"}
+{"q": "What happens to my data after I leave?", "article": "cancel"}
+{"q": "How many staff can I add on the cheapest tier?", "article": "plans"}
+{"q": "Which package lets me have three shops?", "article": "plans"}
+{"q": "When do clients get a text before their visit?", "article": "sms-reminders"}
+{"q": "Can customers opt out of texts?", "article": "sms-reminders"}
+{"q": "My Outlook events are not showing up", "article": "calendar-sync"}
+{"q": "Does it work with Google Calendar?", "article": "calendar-sync"}
+{"q": "I can't log in, I forgot my password", "article": "password-reset"}
+{"q": "The reset email never arrived", "article": "password-reset"}
+{"q": "How do I secure my login with an authenticator?", "article": "two-factor"}
+{"q": "I lost my phone and cannot get my code", "article": "two-factor"}
+{"q": "Can I put my logo on the page clients book through?", "article": "booking-page"}
+{"q": "How do I add booking to my website?", "article": "booking-page"}
+{"q": "Clients keep not turning up, what can I do?", "article": "no-shows"}
+{"q": "Can I take a deposit when someone books?", "article": "no-shows"}
+{"q": "What is the rate limit for developers?", "article": "api"}
+{"q": "Do you send webhooks when a booking changes?", "article": "api"}
+{"q": "Can I download my client list as a spreadsheet?", "article": "export"}
+{"q": "How long does a data download take?", "article": "export"}
+{"q": "Do you integrate with Zoom?", "article": null}
+{"q": "Is there an Android app?", "article": null}
+{"q": "Can I pay with PayPal?", "article": null}
+{"q": "What is your head office address?", "article": null}
+{"q": "Do you support payroll for my staff?", "article": null}
+{"q": "Can I send email marketing campaigns?", "article": null}
+{"q": "Are you HIPAA certified?", "article": null}
+{"q": "What's a good recipe for dinner tonight?", "article": null}
+{"q": "Can you translate the booking page into Urdu?", "article": null}
+{"q": "Do you offer a discount for charities?", "article": null}
+{"q": "Is there a phone number for sales?", "article": null}
+{"q": "Can I sell gift cards?", "article": null}

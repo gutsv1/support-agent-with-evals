@@ -1,0 +1,35 @@
+{
+  "used_by_agent": "vector",
+  "test": {
+    "bm25": {
+      "threshold": 2.4209,
+      "answerable": 25,
+      "right_article_first": 15,
+      "right_article_top3": 16,
+      "wrong_article_first": 2,
+      "unanswerable": 12,
+      "correctly_handed_off": 12,
+      "balanced": 0.8
+    },
+    "vector": {
+      "threshold": 0.3264,
+      "answerable": 25,
+      "right_article_first": 22,
+      "right_article_top3": 23,
+      "wrong_article_first": 1,
+      "unanswerable": 12,
+      "correctly_handed_off": 10,
+      "balanced": 0.857
+    },
+    "hybrid": {
+      "threshold": 0.4658,
+      "answerable": 25,
+      "right_article_first": 20,
+      "right_article_top3": 21,
+      "wrong_article_first": 1,
+      "unanswerable": 12,
+      "correctly_handed_off": 12,
+      "balanced": 0.9
+    }
+  }
+}

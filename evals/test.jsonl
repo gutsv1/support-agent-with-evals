@@ -1,0 +1,37 @@
+{"q": "What day of the month do you take payment?", "article": "billing-cycle"}
+{"q": "Who receives the invoice email?", "article": "billing-cycle"}
+{"q": "How is an annual subscription charged?", "article": "billing-cycle"}
+{"q": "I want a refund for my yearly plan", "article": "refunds"}
+{"q": "Are renewal payments refundable?", "article": "refunds"}
+{"q": "I want to close my subscription", "article": "cancel"}
+{"q": "If I cancel today do I lose access right away?", "article": "cancel"}
+{"q": "Is API access part of the Starter plan?", "article": "plans"}
+{"q": "What is the maximum number of locations on Team?", "article": "plans"}
+{"q": "Can I change how early reminders go out?", "article": "sms-reminders"}
+{"q": "Are SMS messages included in my tier?", "article": "sms-reminders"}
+{"q": "How often does the calendar update?", "article": "calendar-sync"}
+{"q": "Appointments are missing from Google", "article": "calendar-sync"}
+{"q": "How long is the password link good for?", "article": "password-reset"}
+{"q": "Locked out, need a new password", "article": "password-reset"}
+{"q": "Where do I enable 2FA?", "article": "two-factor"}
+{"q": "What are recovery codes for?", "article": "two-factor"}
+{"q": "Can each branch have a separate booking link?", "article": "booking-page"}
+{"q": "How do I change the colours customers see?", "article": "booking-page"}
+{"q": "Do I need Stripe to charge for missed appointments?", "article": "no-shows"}
+{"q": "Can I keep the money if a client doesn't arrive?", "article": "no-shows"}
+{"q": "Where do I create an API key?", "article": "api"}
+{"q": "I am getting error 429", "article": "api"}
+{"q": "How do I get a CSV of appointments?", "article": "export"}
+{"q": "Who gets the file when I export a lot of data?", "article": "export"}
+{"q": "Do you have a Slack integration?", "article": null}
+{"q": "Can two people edit one appointment at once offline?", "article": null}
+{"q": "Do you accept Bitcoin?", "article": null}
+{"q": "Who is your CEO?", "article": null}
+{"q": "Can I rent equipment through you?", "article": null}
+{"q": "Do you have an inventory system for products?", "article": null}
+{"q": "What's the weather in Lahore?", "article": null}
+{"q": "Can I record video calls with clients?", "article": null}
+{"q": "Is there a student discount?", "article": null}
+{"q": "Do you integrate with QuickBooks?", "article": null}
+{"q": "Can my clients pay in instalments?", "article": null}
+{"q": "Do you provide website hosting?", "article": null}

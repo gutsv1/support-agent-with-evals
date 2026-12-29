@@ -1,0 +1,6 @@
+chromadb==1.5.9
+langchain-core==1.9.8
+langchain==1.3.*
+langgraph==1.3.6
+pytest
+# For a real LLM, add one: langchain-openai or langchain-anthropic
