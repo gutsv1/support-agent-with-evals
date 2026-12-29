@@ -1,7 +1,8 @@
 """A small LangGraph agent with three guards the model cannot talk its way past.
 
 1. Tool-call cap: after MAX_TOOL_CALLS the run goes to a human instead of looping.
-2. Grounding: an answer must cite an article that was actually retrieved in this run.
+2. Grounding: an answer must cite an article that was actually retrieved in this run, unless the
+   account tool returned the signed-in customer's data.
 3. Failure fallback: if the model call raises, the customer still gets a ticket.
 """
 from __future__ import annotations
@@ -86,7 +87,7 @@ class SupportAgent:
                 reason = "tool-call cap reached"
             elif not session.tickets:
                 cited = set(re.findall(r"\[([a-z0-9-]+)\]", answer))
-                if "get_my_account" not in used_tools and not (cited & session.retrieved):
+                if not session.account_read and not (cited & session.retrieved):
                     reason = "answer was not grounded in a retrieved article"
                 elif cited - session.retrieved:
                     reason = "answer cited an article that was never retrieved"

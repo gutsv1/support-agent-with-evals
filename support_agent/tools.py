@@ -20,6 +20,7 @@ class Session:
     customer_id: str | None = None          # set by the login layer, not by the model
     tickets: list[dict] = field(default_factory=list)
     retrieved: set[str] = field(default_factory=set)
+    account_read: bool = False             # True only once the tool returned real account data
 
 
 def build_tools(session: Session, retriever: Retriever, min_score: float):
@@ -37,6 +38,7 @@ def build_tools(session: Session, retriever: Retriever, min_score: float):
         """Plan, status and next invoice date of the signed-in customer."""
         if session.customer_id not in ACCOUNTS:
             return "NOT_SIGNED_IN"
+        session.account_read = True
         return json.dumps(ACCOUNTS[session.customer_id])
 
     @tool

@@ -47,10 +47,13 @@ class OfflineModel:
 
 
 def load_model():
-    """AGENT_MODEL like 'openai:gpt-4o-mini' or 'anthropic:claude-haiku-4-5' uses a real LLM."""
+    """AGENT_MODEL like 'openai:gpt-6-luna' or 'anthropic:claude-haiku-5-5' uses a real LLM."""
     name = os.environ.get("AGENT_MODEL")
     if not name:
         return OfflineModel()
     from langchain.chat_models import init_chat_model
 
-    return init_chat_model(name, temperature=0)
+    # No temperature: several current models reject a custom value.
+    # OpenAI reasoning models need the Responses API to call tools.
+    extra = {"use_responses_api": True} if name.startswith("openai:") else {}
+    return init_chat_model(name, **extra)

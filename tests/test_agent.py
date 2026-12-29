@@ -42,6 +42,17 @@ def test_answer_with_no_source_never_reaches_the_customer(retriever):
     assert out["handed_off"] and "everything" not in out["answer"]
 
 
+def test_signed_out_account_call_does_not_skip_the_citation_check(retriever):
+    def step(messages):
+        if not any(isinstance(m, ToolMessage) for m in messages):
+            return call("get_my_account", {}, 0)
+        return AIMessage("Sure, we refund everything, always.")
+
+    out = SupportAgent(Scripted(step), retriever).ask("Refunds?")
+    assert out["handoff_reason"] == "answer was not grounded in a retrieved article"
+    assert "everything" not in out["answer"]
+
+
 def test_made_up_citation_is_rejected(retriever):
     def step(messages):
         if not any(isinstance(m, ToolMessage) for m in messages):

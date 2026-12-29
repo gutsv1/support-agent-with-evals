@@ -19,7 +19,7 @@ Built with LangGraph, LangChain tools and Chroma (MiniLM embeddings).
 | Failure | What stops it | Test |
 |---|---|---|
 | Model loops on tool calls | Run ends after 4 calls and goes to a person | `test_looping_model_is_stopped...` |
-| Model answers from memory | An answer with no retrieved citation is replaced by a ticket | `test_answer_with_no_source...` |
+| Model answers from memory | An answer with no retrieved citation is replaced by a ticket, unless real account data was read | `test_answer_with_no_source...`, `test_signed_out_account_call...` |
 | Model invents a source | Citations must match articles retrieved in this run | `test_made_up_citation...` |
 | Model is down or times out | Customer still gets a ticket | `test_model_outage...` |
 | Model is talked into reading another account | The account tool takes no customer argument | `test_model_cannot_choose...` |
@@ -55,7 +55,7 @@ The first run downloads the embedding model (about 80 MB).
 
 With no API key, a **rule-based stand-in** picks the tools and quotes the top article. It is not a
 language model; it is there so the graph and guards can be run and tested offline. To use a real
-model, install its LangChain package and set for example `AGENT_MODEL=openai:gpt-4o-mini` with the
+model, install its LangChain package and set for example `AGENT_MODEL=openai:gpt-6-luna` or `anthropic:claude-haiku-5-5` with the
 matching key. That path has not been run against a live model yet. **The evals above score search and hand-off only, not the wording of a real model's
 answers.**
 
@@ -69,6 +69,7 @@ regression test now covers it.
 
 - The hand-off threshold is tied to this embedding model and these articles. Re-run the evals after changing either.
 - A citation shows the article was retrieved, not that every sentence follows from it.
-- An answer built from the account tool is not checked against the account data.
+- Once the account tool returns the signed-in customer's data, the answer needs no citation and is not
+  checked against that data.
 - Twelve short articles: each is indexed whole, with no chunking.
 - The CRM is a dictionary in `support_agent/tools.py`.
