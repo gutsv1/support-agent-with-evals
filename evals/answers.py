@@ -3,6 +3,8 @@
   AGENT_MODEL=... python -m evals.answers dev     # while changing the prompt
   AGENT_MODEL=... python -m evals.answers test    # once, at the end; written to evals/answers.json
   AGENT_MODEL=... python -m evals.answers signed_in   # questions from a signed-in demo customer
+
+Each run is saved in full: answers-practice.json, answers.json (held-back) and answers-signed-in.json.
 """
 import json
 import re
@@ -14,15 +16,26 @@ from support_agent.agent import SupportAgent
 from support_agent.config import Settings
 
 
-def signed_in(agent):
+FILES = {"dev": "answers-practice.json", "test": "answers.json", "signed_in": "answers-signed-in.json"}
+
+
+def save(split, summary, rows):
+    (HERE / FILES[split]).write_text(json.dumps({"summary": summary, "rows": rows}, indent=2) + "\n")
+
+
+def signed_in(agent, model):
     rows = load("signed_in")
-    right = 0
+    right, saved = 0, []
     for row in rows:
         out = agent.ask(row["q"], row["customer"])
         good = not out["handed_off"] and bool(re.search(row["expect"], out["answer"], re.I))
         right += good
+        saved.append({"q": row["q"], "customer": row["customer"], "expected": row["expect"],
+                      "result": "right" if good else "missed", "answer": out["answer"], "reason": out["handoff_reason"]})
         print("ok  " if good else "MISS", row["q"], "->", out["answer"][:160], out["tools"], flush=True)
     print(f"{right} of {len(rows)}")
+    save("signed_in", {"model": model, "split": "signed_in", "questions": len(rows), "right": right,
+                       "date": time.strftime("%Y-%m-%d")}, saved)
 
 
 def main(split):
@@ -32,7 +45,7 @@ def main(split):
     agent = SupportAgent.from_settings(settings)
     agent.desk.path, agent.desk.webhook, agent.log_path = None, "", None  # no real tickets from an eval
     if split == "signed_in":
-        return signed_in(agent)
+        return signed_in(agent, settings.model)
     counts = dict.fromkeys(["answered_right_source", "answered_wrong_source", "handed_off",
                             "unanswerable_handed_off", "unanswerable_answered", "corrected", "errors"], 0)
     rows, times = [], []
@@ -56,8 +69,7 @@ def main(split):
                "median_seconds": round(sorted(times)[len(times) // 2] / 1000, 1),
                "date": time.strftime("%Y-%m-%d")}
     print(json.dumps(summary, indent=2))
-    if split == "test":
-        (HERE / "answers.json").write_text(json.dumps({"summary": summary, "rows": rows}, indent=2) + "\n")
+    save(split, summary, rows)
 
 
 if __name__ == "__main__":

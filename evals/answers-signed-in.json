@@ -1,0 +1,91 @@
+{
+  "summary": {
+    "model": "qwen3-4b",
+    "split": "signed_in",
+    "questions": 10,
+    "right": 8,
+    "date": "2026-12-29"
+  },
+  "rows": [
+    {
+      "q": "When is my next payment?",
+      "customer": "cust_002",
+      "expected": "January 3|2027-01-03",
+      "result": "right",
+      "answer": "Your next payment is on January 3, 2027. [account]",
+      "reason": null
+    },
+    {
+      "q": "What plan am I on?",
+      "customer": "cust_002",
+      "expected": "Starter",
+      "result": "right",
+      "answer": "You are on the Starter plan. [account]",
+      "reason": null
+    },
+    {
+      "q": "Is my account in good standing?",
+      "customer": "cust_002",
+      "expected": "past due",
+      "result": "right",
+      "answer": "Your account is not in good standing as it is marked as \"past due.\" [account]",
+      "reason": null
+    },
+    {
+      "q": "When will I be billed next?",
+      "customer": "cust_002",
+      "expected": "January 3|2027-01-03",
+      "result": "right",
+      "answer": "You will be billed next on January 3, 2027. [account]",
+      "reason": null
+    },
+    {
+      "q": "Do I owe you anything right now?",
+      "customer": "cust_002",
+      "expected": "past due",
+      "result": "right",
+      "answer": "Yes, you owe money as your account status is \"past due.\" [account]",
+      "reason": null
+    },
+    {
+      "q": "Which subscription do I have?",
+      "customer": "cust_002",
+      "expected": "Starter",
+      "result": "right",
+      "answer": "You have the Starter plan. [account]",
+      "reason": null
+    },
+    {
+      "q": "What date does my next invoice come out?",
+      "customer": "cust_002",
+      "expected": "January 3|2027-01-03",
+      "result": "right",
+      "answer": "Your next invoice is due on January 3, 2027. [account]",
+      "reason": null
+    },
+    {
+      "q": "Can I use the API on my plan?",
+      "customer": "cust_002",
+      "expected": "^(?!yes).*(not|only)",
+      "result": "missed",
+      "answer": "Yes, you can use the API on your plan. The Starter plan does not include API access, but Team and Business plans do. [plans]",
+      "reason": null
+    },
+    {
+      "q": "How do I cancel my plan?",
+      "customer": "cust_002",
+      "expected": "Cancel plan",
+      "result": "right",
+      "answer": "To cancel your plan, go to Settings, then Billing, and select Cancel plan. Your plan will remain active until the end of the current payment period, after which your data will be retained for 60 days before deletion. [cancel]",
+      "reason": null
+    },
+    {
+      "q": "How do I turn on two-factor?",
+      "customer": "cust_002",
+      "expected": "Security",
+      "result": "missed",
+      "answer": "I cannot provide instructions on how to turn on two-factor authentication as it is not covered in the available passages. Please consult the product's help documentation or contact support for assistance. [account]",
+      "reason": null
+    }
+  ]
+}

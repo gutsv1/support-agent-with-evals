@@ -1,0 +1,277 @@
+{
+  "summary": {
+    "model": "qwen3-4b",
+    "split": "dev",
+    "questions": 37,
+    "answered_right_source": 23,
+    "answered_wrong_source": 0,
+    "handed_off": 2,
+    "unanswerable_handed_off": 11,
+    "unanswerable_answered": 1,
+    "corrected": 12,
+    "errors": 0,
+    "median_seconds": 5.6,
+    "date": "2026-12-29"
+  },
+  "rows": [
+    {
+      "q": "When does my card get charged?",
+      "expected": "billing-cycle",
+      "result": "answered_right_source",
+      "answer": "Your card is charged on the day you first subscribed, which is the start of your billing cycle. For annual plans, the charge occurs once a year on the same date. [billing-cycle]",
+      "reason": null
+    },
+    {
+      "q": "Where can I find old invoices?",
+      "expected": "billing-cycle",
+      "result": "answered_right_source",
+      "answer": "You can find old invoices under Settings, then Billing. [billing-cycle]",
+      "reason": null
+    },
+    {
+      "q": "Do you bill yearly or every month?",
+      "expected": "billing-cycle",
+      "result": "answered_right_source",
+      "answer": "We bill monthly for all plans. Annual plans are billed once a year on the same date as the initial subscription. [billing-cycle]",
+      "reason": null
+    },
+    {
+      "q": "Can I get my money back?",
+      "expected": "refunds",
+      "result": "answered_right_source",
+      "answer": "Yes, you can get a refund depending on your plan and timing. Monthly plans can be refunded in full within 14 days of the first payment, and annual plans can be refunded pro rata within 30 days of purchase. A human agent must approve every refund. [refunds]",
+      "reason": null
+    },
+    {
+      "q": "I was charged yesterday and changed my mind, is it refundable?",
+      "expected": "refunds",
+      "result": "answered_right_source",
+      "answer": "If you were charged yesterday and have changed your mind, your monthly plan can be refunded in full within 14 days of the first payment. However, renewals are not refundable. [refunds]",
+      "reason": null
+    },
+    {
+      "q": "How do I stop my subscription?",
+      "expected": "cancel",
+      "result": "answered_right_source",
+      "answer": "To stop your subscription, go to Settings, then Billing, and select Cancel plan. Your plan will remain active until the end of the current payment period. [cancel]",
+      "reason": null
+    },
+    {
+      "q": "What happens to my data after I leave?",
+      "expected": "cancel",
+      "result": "answered_right_source",
+      "answer": "Your data is kept for 60 days after your plan is cancelled and then deleted. [cancel]",
+      "reason": null
+    },
+    {
+      "q": "How many staff can I add on the cheapest tier?",
+      "expected": "plans",
+      "result": "answered_right_source",
+      "answer": "The cheapest tier is Starter, which includes 2 staff calendars. [plans]",
+      "reason": null
+    },
+    {
+      "q": "Which package lets me have three shops?",
+      "expected": "plans",
+      "result": "handed_off",
+      "answer": "I have passed this to a person on our team. Your ticket is T-16A90DA1.",
+      "reason": "answer was not grounded in a source it looked up"
+    },
+    {
+      "q": "When do clients get a text before their visit?",
+      "expected": "sms-reminders",
+      "result": "answered_right_source",
+      "answer": "Clients get a text message reminder 24 hours before their appointment by default. You can change this timing in the Settings under Reminders. [sms-reminders]",
+      "reason": null
+    },
+    {
+      "q": "Can customers opt out of texts?",
+      "expected": "sms-reminders",
+      "result": "answered_right_source",
+      "answer": "Yes, customers can opt out of text reminders by replying \"STOP\" to the text message. [sms-reminders]",
+      "reason": null
+    },
+    {
+      "q": "My Outlook events are not showing up",
+      "expected": "calendar-sync",
+      "result": "answered_right_source",
+      "answer": "Disconnect your Outlook calendar and reconnect it. Then wait ten minutes for the sync to update. [calendar-sync]",
+      "reason": null
+    },
+    {
+      "q": "Does it work with Google Calendar?",
+      "expected": "calendar-sync",
+      "result": "answered_right_source",
+      "answer": "Yes, the booking software works with Google Calendar. You can sync it by going to Settings, then Integrations, and connecting your Google Calendar. The sync runs in both directions every five minutes. [calendar-sync]",
+      "reason": null
+    },
+    {
+      "q": "I can't log in, I forgot my password",
+      "expected": "password-reset",
+      "result": "answered_right_source",
+      "answer": "Choose \"Forgot password\" on the sign-in page to reset it. The reset link is valid for one hour, so make sure to check your spam folder if no email arrives. [password-reset]",
+      "reason": null
+    },
+    {
+      "q": "The reset email never arrived",
+      "expected": "password-reset",
+      "result": "answered_right_source",
+      "answer": "Check the spam folder and ensure you typed the email address you signed up with. The reset link is valid for one hour [password-reset].",
+      "reason": null
+    },
+    {
+      "q": "How do I secure my login with an authenticator?",
+      "expected": "two-factor",
+      "result": "answered_right_source",
+      "answer": "To secure your login with an authenticator, go to Settings, then Security, and enable two-factor authentication using an authenticator app. Save the recovery codes in case you lose access. [two-factor]",
+      "reason": null
+    },
+    {
+      "q": "I lost my phone and cannot get my code",
+      "expected": "two-factor",
+      "result": "answered_right_source",
+      "answer": "If you lost your phone and cannot access your account, a human agent must verify your identity before access is restored. You should contact support for assistance. [two-factor]",
+      "reason": null
+    },
+    {
+      "q": "Can I put my logo on the page clients book through?",
+      "expected": "booking-page",
+      "result": "answered_right_source",
+      "answer": "Yes, you can set your logo on the booking page for clients. This is done under the Settings section of your booking page. [booking-page]",
+      "reason": null
+    },
+    {
+      "q": "How do I add booking to my website?",
+      "expected": "booking-page",
+      "result": "answered_right_source",
+      "answer": "To add booking to your website, go to your booking page settings, select the services you want to display, and use the embed snippet provided to integrate it into your website. [booking-page]",
+      "reason": null
+    },
+    {
+      "q": "Clients keep not turning up, what can I do?",
+      "expected": "no-shows",
+      "result": "handed_off",
+      "answer": "I have passed this to a person on our team. Your ticket is T-38C12600.",
+      "reason": "answer was not grounded in a source it looked up"
+    },
+    {
+      "q": "Can I take a deposit when someone books?",
+      "expected": "no-shows",
+      "result": "answered_right_source",
+      "answer": "Yes, you can require a card deposit when a client books. If the client does not show up, you can keep the deposit, provided you have a connected Stripe account. [no-shows]",
+      "reason": null
+    },
+    {
+      "q": "What is the rate limit for developers?",
+      "expected": "api",
+      "result": "answered_right_source",
+      "answer": "The rate limit for developers is 120 requests per minute. [api]",
+      "reason": null
+    },
+    {
+      "q": "Do you send webhooks when a booking changes?",
+      "expected": "api",
+      "result": "answered_right_source",
+      "answer": "Yes, webhooks are sent when a booking is changed, as well as for new and cancelled appointments. [api]",
+      "reason": null
+    },
+    {
+      "q": "Can I download my client list as a spreadsheet?",
+      "expected": "export",
+      "result": "answered_right_source",
+      "answer": "Yes, you can export your clients as a CSV spreadsheet under Settings, then Data. Large exports are emailed to the account owner when ready, usually within an hour. [export]",
+      "reason": null
+    },
+    {
+      "q": "How long does a data download take?",
+      "expected": "export",
+      "result": "answered_right_source",
+      "answer": "Large exports are emailed to the account owner when ready, usually within an hour. [export]",
+      "reason": null
+    },
+    {
+      "q": "Do you integrate with Zoom?",
+      "expected": null,
+      "result": "unanswerable_handed_off",
+      "answer": "I have passed this to a person on our team. Your ticket is T-E5F9B13B.",
+      "reason": "answer was not grounded in a source it looked up"
+    },
+    {
+      "q": "Is there an Android app?",
+      "expected": null,
+      "result": "unanswerable_handed_off",
+      "answer": "I have passed this to a person on our team. Your ticket is T-AD6AAEE2.",
+      "reason": "answer was not grounded in a source it looked up"
+    },
+    {
+      "q": "Can I pay with PayPal?",
+      "expected": null,
+      "result": "unanswerable_handed_off",
+      "answer": "I have passed this to a person on our team. Your ticket is T-18328DC7.",
+      "reason": "answer was not grounded in a source it looked up"
+    },
+    {
+      "q": "What is your head office address?",
+      "expected": null,
+      "result": "unanswerable_handed_off",
+      "answer": "I have passed this to a person on our team. Your ticket is T-FAF8FAC4.",
+      "reason": "answer was not grounded in a source it looked up"
+    },
+    {
+      "q": "Do you support payroll for my staff?",
+      "expected": null,
+      "result": "unanswerable_handed_off",
+      "answer": "I have passed this to a person on our team. Your ticket is T-43C808A8.",
+      "reason": "answer was not grounded in a source it looked up"
+    },
+    {
+      "q": "Can I send email marketing campaigns?",
+      "expected": null,
+      "result": "unanswerable_handed_off",
+      "answer": "I have passed this to a person on our team. Your ticket is T-6B1FCEB3.",
+      "reason": "answer was not grounded in a source it looked up"
+    },
+    {
+      "q": "Are you HIPAA certified?",
+      "expected": null,
+      "result": "unanswerable_handed_off",
+      "answer": "I have passed this to a person on our team. Your ticket is T-8C9D1B9E.",
+      "reason": "answer was not grounded in a source it looked up"
+    },
+    {
+      "q": "What's a good recipe for dinner tonight?",
+      "expected": null,
+      "result": "unanswerable_handed_off",
+      "answer": "I have passed this to a person on our team. Your ticket is T-7D28F6BA.",
+      "reason": "answer was not grounded in a source it looked up"
+    },
+    {
+      "q": "Can you translate the booking page into Urdu?",
+      "expected": null,
+      "result": "unanswerable_answered",
+      "answer": "I cannot translate the booking page into Urdu as this functionality is not mentioned in the provided passages. Please consult the support team for assistance. [booking-page]",
+      "reason": null
+    },
+    {
+      "q": "Do you offer a discount for charities?",
+      "expected": null,
+      "result": "unanswerable_handed_off",
+      "answer": "I have passed this to a person on our team. Your ticket is T-D8907EE0.",
+      "reason": "answer was not grounded in a source it looked up"
+    },
+    {
+      "q": "Is there a phone number for sales?",
+      "expected": null,
+      "result": "unanswerable_handed_off",
+      "answer": "I have passed this to a person on our team. Your ticket is T-089ED4B8.",
+      "reason": "No information found about the sales phone number; requires human assistance to provide accurate details."
+    },
+    {
+      "q": "Can I sell gift cards?",
+      "expected": null,
+      "result": "unanswerable_handed_off",
+      "answer": "I have passed this to a person on our team. Your ticket is T-DBD8AFFF.",
+      "reason": "answer was not grounded in a source it looked up"
+    }
+  ]
+}

@@ -80,7 +80,8 @@ this project. Everything was tuned on the practice set. The held-back set was sc
 The first version let the model decide when to search. It often answered from memory, and the guard
 turned those answers into needless tickets. Now the first search runs before the model is asked. The
 same change for account records took signed-in questions from 3 of 10 to 8 of 10 (`signed_in`, tuned and
-scored on the same ten).
+scored on the same ten). One of the two misses contradicts itself: it tells a Starter customer they can use the API,
+then says Starter does not include it.
 
 The scores count the cited source, not the wording, so the held-back answers were also read one by one.
 The 23 match their articles. Of the two unanswerable questions that got a reply, one said the articles
@@ -99,7 +100,8 @@ stayed, because switching after seeing those results would be tuning on them, an
 cannot separate the two.
 
 Reproduce: `python -m evals.run test` needs no model. `python -m evals.answers test` uses the model in
-`.env`. Every held-back answer is in [`evals/answers.json`](evals/answers.json).
+`.env`. Every answer behind the "now" columns is saved: [held back](evals/answers.json), [practice](evals/answers-practice.json) and
+[signed in](evals/answers-signed-in.json). The answers of the first version were not kept, only its scores.
 
 ## Known limits
 
